@@ -107,12 +107,12 @@ class MainActivity : ComponentActivity() {
                     showStatus("Please select no more than 366 days at a time.")
                     return@setOnClickListener
                 }
-                val statusCode = HealthConnectClient.getSdkStatus(this, "com.google.android.apps.healthdata")
+                val statusCode = HealthConnectClient.getSdkStatus(this@MainActivity, "com.google.android.apps.healthdata")
                 if (statusCode != HealthConnectClient.SDK_AVAILABLE) {
                     showStatus("Health Connect is not available. Install or update Health Connect, then try again.")
                     return@setOnClickListener
                 }
-                val client = HealthConnectClient.getOrCreate(this)
+                val client = HealthConnectClient.getOrCreate(this@MainActivity)
                 lifecycleScope.launch {
                     val granted = client.permissionController.getGrantedPermissions()
                     if (granted.containsAll(permissions)) runImport() else permissionLauncher.launch(permissions)
